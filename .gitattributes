@@ -1,0 +1,2 @@
+# Biome formats with LF, so Windows checkouts need it too.
+* text=auto eol=lf

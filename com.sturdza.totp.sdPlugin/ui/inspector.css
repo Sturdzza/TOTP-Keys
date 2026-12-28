@@ -1,0 +1,249 @@
+:root {
+  color-scheme: dark;
+  font:
+    12px / 1.35 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #eee;
+  background: #2d2d2d;
+  accent-color: #398577;
+  scroll-padding: 52px 0 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+fieldset,
+h1,
+p {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+body {
+  width: min(100%, 356px);
+  padding: 6px 10px 12px;
+  margin: auto;
+}
+
+/* Header */
+header,
+.line,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  gap: 14px;
+  padding: 4px 0 10px;
+}
+header div {
+  min-width: 0;
+}
+header img {
+  border-radius: 12px;
+  flex: none;
+  background: #10181f;
+  box-shadow: 0 0 0 1px #151719;
+}
+h1 {
+  font-size: 16px;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+p {
+  color: #c2c2c2;
+}
+#hint {
+  margin-top: 4px;
+}
+
+/* The page is taller than its place in Stream Deck, so the answer to an edit stays in view. */
+#message {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 4px 0 6px;
+  margin-bottom: 4px;
+  background: #2d2d2d;
+  color: #a0e9d4;
+  overflow-wrap: anywhere;
+}
+#message:empty {
+  display: none;
+}
+#message[data-error="true"] {
+  color: #ffba8d;
+}
+
+/* A label and its field */
+.row {
+  display: grid;
+  grid-template-columns: minmax(70px, 25%) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.row > :first-child {
+  color: #cecece;
+  text-align: right;
+}
+.top {
+  align-items: start;
+}
+.top > :first-child {
+  padding-top: 7px;
+}
+.line > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Fields */
+input,
+button,
+select {
+  background: #202020;
+  color: #f8f8f8;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  min-height: 30px;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  padding: 4px 7px;
+}
+input::placeholder {
+  color: #a9a9a9;
+}
+button {
+  background: #3d3d3d;
+  cursor: pointer;
+  font-weight: 500;
+  border-color: #505050;
+}
+button:hover {
+  background: #4d4d4d;
+}
+:focus-visible {
+  outline: 2px solid #78d7ff;
+  outline-offset: 1px;
+}
+.check {
+  min-height: 30px;
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 16px;
+  min-height: 0;
+  height: 16px;
+  margin: 0;
+}
+
+/* Setup key */
+#paste,
+#add {
+  flex: none;
+  width: auto;
+  padding-inline: 12px;
+}
+#add {
+  background: #286b61;
+  border-color: #398577;
+  font-weight: 600;
+}
+/* Pasting adds an account at once, so this is only for a key typed by hand. */
+#setup-key:placeholder-shown ~ #add {
+  display: none;
+}
+#add:hover {
+  background: #307c70;
+}
+
+/* Styles of a key, as pictures to choose from */
+#faces {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+#faces label {
+  cursor: pointer;
+  text-align: center;
+  font-size: 11px;
+}
+#faces img {
+  display: block;
+  width: 100%;
+  border-radius: 9px;
+  border: 2px solid transparent;
+  margin-bottom: 2px;
+}
+#faces :checked + img {
+  border-color: #62e8c2;
+}
+#faces :focus-visible + img {
+  outline: 2px solid #78d7ff;
+  outline-offset: 1px;
+}
+#faces input {
+  position: absolute;
+  width: 1px;
+  min-height: 0;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Account */
+#confirm-removal {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+#delete-account {
+  color: #ffb8a7;
+}
+
+details {
+  margin: 2px 0 10px;
+}
+summary {
+  color: #cecece;
+  cursor: pointer;
+  padding: 5px 0;
+}
+details[open] summary {
+  margin-bottom: 6px;
+}
+
+output {
+  display: block;
+  font:
+    600 16px / 1.4 ui-monospace,
+    monospace;
+  text-align: center;
+  margin-top: 10px;
+}
+
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: Otherwise a hidden grid or flex box would show. */
+  display: none !important;
+}
+
+@media (max-width: 305px) {
+  .row {
+    grid-template-columns: 63px minmax(0, 1fr);
+    gap: 6px;
+  }
+  .line {
+    gap: 4px;
+  }
+  body {
+    padding-inline: 6px;
+  }
+}

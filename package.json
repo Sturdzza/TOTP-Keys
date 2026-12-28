@@ -1,0 +1,25 @@
+{
+  "name": "totp-keys",
+  "version": "2.1.0",
+  "private": true,
+  "author": "Sturdza",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "test": "bun test --parallel",
+    "pack": "bun run build && bun --bun streamdeck pack --force --no-update-check com.sturdza.totp.sdPlugin && mv com.sturdza.totp.streamDeckPlugin totp-keys.streamDeckPlugin",
+    "check": "bun --bun biome check && bun --bun tsc && bun run test && bun run pack && bun scripts/check-plugin.ts && bun scripts/check-page.ts"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "3.0.9"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.14",
+    "@elgato/cli": "1.10.8",
+    "@types/bun": "1.5.0",
+    "@types/node": "24.10.15",
+    "typescript": "5.9.3"
+  }
+}

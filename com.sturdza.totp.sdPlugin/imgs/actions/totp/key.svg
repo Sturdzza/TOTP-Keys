@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
+  <rect width="144" height="144" fill="#10181f"/>
+  <g stroke="#62e8c2" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M55 49V38a17 17 0 1 1 34 0v11M72 61v9"/>
+    <rect x="45" y="49" width="54" height="35" rx="8"/>
+  </g>
+  <text x="72" y="122" text-anchor="middle" fill="#f4f9fa" font-family="Arial" font-weight="bold" font-size="27">Set up</text>
+</svg>

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "TOTP Keys",
+  "Version": "2.1.0.0",
+  "Author": "Sturdza",
+  "Actions": [
+    {
+      "Name": "Type Code",
+      "UUID": "com.sturdza.totp.type",
+      "Icon": "imgs/actions/totp/icon",
+      "Tooltip": "Tap to type or copy a one-time code. Holding the key can show it, or type it and press Enter.",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/totp/key",
+          "ShowTitle": false
+        }
+      ]
+    }
+  ],
+  "Category": "TOTP Keys",
+  "CategoryIcon": "imgs/plugin/category-icon",
+  "CodePath": "bin/plugin.mjs",
+  "Description": "Type or copy one-time codes offline with a countdown. Holding a key can show the code, or type it and press Enter.",
+  "Icon": "imgs/plugin/marketplace",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Nodejs": {
+    "Version": "24"
+  },
+  "UUID": "com.sturdza.totp"
+}

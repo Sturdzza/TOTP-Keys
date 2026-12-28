@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- The page may only talk to Stream Deck on this computer. -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; connect-src ws://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+  <title>Configure TOTP Key</title>
+  <link rel="stylesheet" href="inspector.css">
+</head>
+<body>
+  <header>
+    <img id="tile" width="72" height="72" alt="Key preview">
+    <div>
+      <h1 id="heading">Set up key</h1>
+      <p id="hint"></p>
+    </div>
+  </header>
+  <p id="message" role="status">Connecting to Stream Deck…</p>
+  <fieldset id="editor" disabled>
+    <div id="setup-key-row">
+      <div class="row">
+        <label for="setup-key">Setup key</label>
+        <div class="line">
+          <input id="setup-key" type="password" maxlength="4096" autocomplete="off" spellcheck="false" placeholder="Key or link">
+          <button id="paste">Paste</button>
+          <button id="add">Add</button>
+        </div>
+      </div>
+    </div>
+    <div id="options" hidden>
+      <div class="row" id="logo-row">
+        <span>Logo</span>
+        <div class="line">
+          <button id="choose-logo">Choose image…</button>
+          <button id="remove-logo" hidden>Remove logo</button>
+        </div>
+        <input hidden type="file" id="logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif">
+      </div>
+      <div class="row top" id="face-row" role="radiogroup" aria-labelledby="face-label">
+        <span id="face-label">Style</span>
+        <div id="faces">
+          <label>
+            <input type="radio" name="face" value="ring">
+            <img alt="">
+            Ring
+          </label>
+          <label>
+            <input type="radio" name="face" value="bar">
+            <img alt="">
+            Bar
+          </label>
+          <label>
+            <input type="radio" name="face" value="minimal">
+            <img alt="">
+            Minimal
+          </label>
+          <label data-shows-code>
+            <input type="radio" name="face" value="code">
+            <img alt="">
+            Code
+          </label>
+        </div>
+      </div>
+      <div class="row" id="code-warning" hidden>
+        <span></span>
+        <p>
+          The code is always visible to anyone near your Stream Deck. It is hidden while the computer is locked.
+        </p>
+      </div>
+      <div class="row" id="tap-row">
+        <label for="tap">Tap</label>
+        <select id="tap">
+          <option value="type">Types the code</option>
+          <option value="enter">Types the code and presses Enter</option>
+          <option value="copy">Copies the code</option>
+        </select>
+      </div>
+      <div class="row" id="hold-row">
+        <label for="hold">Hold</label>
+        <select id="hold">
+          <option value="same">Same as a tap</option>
+          <option value="show" data-shows-code>Shows the code on the key</option>
+          <option value="enter">Types the code and presses Enter</option>
+          <option value="copy">Copies the code</option>
+        </select>
+      </div>
+      <div class="row" id="lock-row">
+        <span>Lock</span>
+        <label class="check"><input id="lock" type="checkbox">Tap twice to lock or unlock</label>
+      </div>
+      <details id="look">
+        <summary>Colors and font</summary>
+        <div class="row">
+          <span>Shared</span>
+          <label class="check"><input id="shared-look" type="checkbox">Same on every key</label>
+        </div>
+        <div class="row">
+          <label for="background">Background</label>
+          <input id="background" type="color">
+        </div>
+        <div class="row">
+          <label for="foreground">Text</label>
+          <input id="foreground" type="color">
+        </div>
+        <div class="row">
+          <label for="accent">Countdown</label>
+          <input id="accent" type="color">
+        </div>
+        <div class="row">
+          <label for="warning">Last 5 s</label>
+          <input id="warning" type="color">
+        </div>
+        <div class="row">
+          <label for="font">Font</label>
+          <select id="font"></select>
+        </div>
+        <div class="row" id="font-name-row" hidden>
+          <label for="font-name">Font name</label>
+          <input id="font-name" maxlength="64" pattern="[\p{L}\p{N}][\p{L}\p{N} ._\-]*" spellcheck="false" placeholder="as shown in other apps">
+        </div>
+        <button id="reset-look">Reset colors and font</button>
+      </details>
+    </div>
+    <details id="advanced">
+      <summary>Advanced settings</summary>
+      <div class="row" id="hotp-row">
+        <span>Counter</span>
+        <label class="check"><input id="hotp" type="checkbox">Counter-based codes (HOTP)</label>
+      </div>
+      <div class="row" id="counter-row" hidden>
+        <label for="counter">Next counter</label>
+        <input id="counter" type="number" min="0" step="1" value="0" required>
+      </div>
+      <div class="row">
+        <label for="digits">Digits</label>
+        <select id="digits">
+          <option>6</option>
+          <option>7</option>
+          <option>8</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="algorithm">Algorithm</label>
+        <select id="algorithm">
+          <option value="SHA1">SHA-1</option>
+          <option value="SHA256">SHA-256</option>
+          <option value="SHA512">SHA-512</option>
+        </select>
+      </div>
+      <div class="row" id="period-row">
+        <label for="period">Period (s)</label>
+        <input id="period" type="number" min="1" max="86400" required>
+      </div>
+      <div class="row">
+        <label for="delay">Delay (ms)</label>
+        <input id="delay" type="number" min="0" max="1000" required>
+      </div>
+    </details>
+    <div id="manage" hidden>
+      <div class="line">
+        <button id="show-code">Show current code</button>
+        <button id="remove-account">Remove…</button>
+      </div>
+      <output id="code-result" aria-atomic="false" hidden><span id="code"></span><span id="code-time-left" aria-live="off"></span></output>
+      <section id="confirm-removal" hidden>
+        <p>
+          <b>Deleting</b> removes the setup key from this computer, so copies of this key stop working too. The website
+          still asks for codes, so keep your authenticator or recovery codes. <b>Clearing</b> keeps it stored for those
+          copies, but this key then needs the setup key again.
+        </p>
+        <button id="delete-account">Delete from this computer</button>
+        <button id="clear-key">Clear this key only</button>
+        <button id="cancel-removal">Cancel</button>
+      </section>
+    </div>
+  </fieldset>
+  <script src="inspector.js"></script>
+</body>
+</html>
